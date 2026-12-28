@@ -51,8 +51,16 @@ public final class Boletim {
                         a.nome(), a.media(), a.resultado())));
         double media = turma.stream().mapToDouble(Aluno::media).average().orElseThrow();
         long aprovados = turma.stream().filter(a -> a.resultado().equals("Aprovado")).count();
-        return saida.append(String.format(BR, "Média da turma %.3f | Aprovados %d de %d",
-                media, aprovados, turma.size())).toString();
+        long recuperacao = turma.stream().filter(a -> a.resultado().equals("Recuperação")).count();
+        double[] notas = turma.stream().mapToDouble(Aluno::media).sorted().toArray();
+        int meio = notas.length / 2;
+        double mediana = (notas[meio] + notas[(notas.length - 1) / 2]) / 2;
+        return saida.append(String.format(BR,
+                "Média da turma %.3f | Aprovados %d de %d%n"
+                + "Recuperação %d | Reprovados %d%n"
+                + "Mínima %.3f | Mediana %.4f | Máxima %.3f",
+                media, aprovados, turma.size(), recuperacao, turma.size() - aprovados - recuperacao,
+                notas[0], mediana, notas[notas.length - 1])).toString();
     }
 
     static void verificar(boolean condicao, String caso) {
@@ -75,7 +83,14 @@ public final class Boletim {
                 throw new AssertionError("Entrada inválida aceita: " + s);
             } catch (IllegalArgumentException esperado) { /* rejeição esperada */ }
         }
-        System.out.println("12 verificações concluídas.");
+        verificar(resumo.contains("Mediana 8,2500"), "mediana par");
+        String misto = relatorio(List.of(ana, lerAluno("Ivo;4;5"), lerAluno("Lia;1;1")));
+        verificar(misto.contains("Recuperação 1 | Reprovados 1"), "situações");
+        verificar(misto.contains("Mínima 1,000 | Mediana 4,5000 | Máxima 7,000"), "extremos");
+        verificar(relatorio(List.of(ana)).contains("Mediana 7,0000"), "turma unitária");
+        verificar(relatorio(List.of(ana, lerAluno("Bia;7;6,99"))).contains("Mediana 6,9975"),
+                "quatro casas na mediana");
+        System.out.println("17 verificações concluídas.");
     }
 
     public static void main(String[] args) {

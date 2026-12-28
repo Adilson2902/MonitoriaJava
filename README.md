@@ -2,6 +2,10 @@
 
 Exercício de monitoria para praticar registros imutáveis, leitura de linhas, validação, ordenação e agregação com streams. O programa gera um boletim em ordem decrescente de média e informa a média da turma e o número de aprovados.
 
+## Resumo da turma
+
+O rodapé mostra a quantidade em cada situação, as médias mínima e máxima e a mediana. Para uma turma com número par de alunos, a mediana usa os dois valores centrais e preserva quatro casas decimais. A classificação continua a usar as notas originais.
+
 ## Execução
 
 Use um JDK 17 ou superior. Dentro desta pasta, execute um dos comandos abaixo.
